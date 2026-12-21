@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<package>
+  <name>odom-broadcast</name>
+  <version>1.0.0</version>
+  <description>broadcast the odom into common topic</description>
+
+  <author>billy</author>
+  <maintainer email="billy_lau@sutd.edu.sg">Billy Lau</maintainer>
+
+  <license>MIT</license>
+  <url>http://wiki.ros.org/odom-broadcast</url>
+
+
+  <buildtool_depend>catkin</buildtool_depend>
+  <build_depend>geometry_msgs</build_depend>
+  <build_depend>nav_msgs</build_depend>
+  <build_depend>roscpp</build_depend>
+  <build_depend>rospy</build_depend>
+  <build_depend>std_msgs</build_depend>
+  <build_depend>tf</build_depend>
+  <build_depend>visualization_msgs</build_depend>
+  <run_depend>geometry_msgs</run_depend>
+  <run_depend>nav_msgs</run_depend>
+  <run_depend>roscpp</run_depend>
+  <run_depend>rospy</run_depend>
+  <run_depend>std_msgs</run_depend>
+  <run_depend>tf</run_depend>
+  <run_depend>visualization_msgs</run_depend>
+
+  <export>
+  </export>
+</package>

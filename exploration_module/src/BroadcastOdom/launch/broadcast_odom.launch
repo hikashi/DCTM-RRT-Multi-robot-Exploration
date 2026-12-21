@@ -1,0 +1,38 @@
+<!-- Launch file for the rrt-detector and the assigner -->
+
+
+<launch>
+  <arg name="first_tb3"  default="robot1"/>
+  <arg name="second_tb3" default="robot2"/>
+  <arg name="third_tb3" default="robot3"/>
+
+  <arg name="rateHz" default="1.0"/>
+  <arg name="sigDistance" default="0.5"/>
+  <arg name="odom_topic" default="odom"/>
+  <arg name="remapTopic" default="/shared_position"/>
+  
+
+    <node pkg="odom-broadcast" type="broadcast-odom.py" name="broadcast_odom_$(arg first_tb3)">
+        <param name="rateHz" value="$(arg rateHz)"/>
+        <param name="sigDistance" value="$(arg sigDistance)"/>
+        <param name="robotName" value="$(arg first_tb3)"/>
+        <param name="odom_topic" value="$(arg first_tb3)/$(arg odom_topic)"/>
+        <param name="remapTopic" value="$(arg remapTopic)"/>
+    </node>
+
+    <node pkg="odom-broadcast" type="broadcast-odom.py" name="broadcast_odom_$(arg second_tb3)">
+        <param name="rateHz" value="$(arg rateHz)"/>
+        <param name="sigDistance" value="$(arg sigDistance)"/>
+        <param name="robotName" value="$(arg second_tb3)"/>
+        <param name="odom_topic" value="$(arg second_tb3)/$(arg odom_topic)"/>
+        <param name="remapTopic" value="$(arg remapTopic)"/>
+    </node>
+
+    <node pkg="odom-broadcast" type="broadcast-odom.py" name="broadcast_odom_$(arg third_tb3)">
+        <param name="rateHz" value="$(arg rateHz)"/>
+        <param name="sigDistance" value="$(arg sigDistance)"/>
+        <param name="robotName" value="$(arg third_tb3)"/>
+        <param name="odom_topic" value="$(arg third_tb3)/$(arg odom_topic)"/>
+        <param name="remapTopic" value="$(arg remapTopic)"/>
+    </node>
+</launch>

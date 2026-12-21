@@ -1,0 +1,21 @@
+<launch>
+    <arg name="robot_base_link" default="base_link"/>
+    <arg name="odom_topic" default="/odom"/>
+
+    <node pkg="dctmrrt_exploration" type="boundary.py" name="exploration_boundary" output="screen">
+        <param name="mapFrame" value="map"/>
+        <param name="n_point" value="4"/>
+        <param name="topicInput" value="clicked_point"/>
+        <param name="topicOutput" value="exploration_boundary"/>
+        <param name="frequency" value="0.5"/>
+    </node>
+      
+    <node pkg="dctmrrt_exploration" type="odom_tracking.py" name="odom_tracking" output="screen">
+      <param name="global_frame" value="map"/>
+      <param name="robot_frame" value="$(arg robot_base_link)"/>
+      <param name="name_prefix" value="tb3"/>
+      <param name="odom_topic" value="$(arg odom_topic)"/>
+      <param name="display_interval" value="5.0"/>
+      <param name="frequency" value="1.0"/>
+    </node>
+</launch>
