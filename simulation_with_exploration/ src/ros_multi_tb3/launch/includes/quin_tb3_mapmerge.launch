@@ -1,0 +1,90 @@
+<!--launch map merging features -->
+<launch>
+    <arg name="model" default="waffle_pi" doc="model type [burger, waffle, waffle_pi]"/>
+    <arg name="move_forward_only" default="false"/>
+  
+    <!-- define for the turtlebot environment -->
+    <arg name="first_tb3"  default="robot3"/>
+    <arg name="second_tb3" default="robot1"/>
+    <arg name="third_tb3"  default="robot2"/>
+    <arg name="fourth_tb3" default="robot4"/>
+    <arg name="fifth_tb3"  default="robot5"/>
+
+
+    <arg name="first_tb3_x_pos" default=" 0.5"/>
+    <arg name="first_tb3_y_pos" default=" 2.2"/>
+    <arg name="first_tb3_z_pos" default=" 0.0"/>
+    <arg name="first_tb3_yaw"   default=" 0.0"/>
+  
+    <arg name="second_tb3_x_pos" default=" 0.5"/>
+    <arg name="second_tb3_y_pos" default=" 3.8"/>
+    <arg name="second_tb3_z_pos" default=" 0.0"/>
+    <arg name="second_tb3_yaw"   default=" 0.0"/>
+  
+    <arg name="third_tb3_x_pos" default=" 0.5"/>
+    <arg name="third_tb3_y_pos" default=" 3.0"/>
+    <arg name="third_tb3_z_pos" default=" 0.0"/>
+    <arg name="third_tb3_yaw"   default=" 0.0"/>
+
+    <arg name="fourth_tb3_x_pos" default=" 0.5"/>
+    <arg name="fourth_tb3_y_pos" default=" 3.0"/>
+    <arg name="fourth_tb3_z_pos" default=" 0.0"/>
+    <arg name="fourth_tb3_yaw"   default=" 0.0"/>
+
+    <arg name="fifth_tb3_x_pos" default=" 0.5"/>
+    <arg name="fifth_tb3_y_pos" default=" 3.0"/>
+    <arg name="fifth_tb3_z_pos" default=" 0.0"/>
+    <arg name="fifth_tb3_yaw"   default=" 0.0"/>
+
+
+
+  <!-- Map megring (know inital position case)-->
+  <group ns="/$(arg first_tb3)/map_merge">
+    <param name="init_pose_x" value="$(arg first_tb3_x_pos)"/>
+    <param name="init_pose_y" value="$(arg first_tb3_y_pos)"/>
+    <param name="init_pose_z" value="$(arg first_tb3_z_pos)"/>
+    <param name="init_pose_yaw" value="$(arg first_tb3_yaw)"/>
+  </group>
+  <group ns="/$(arg second_tb3)/map_merge">
+    <param name="init_pose_x" value="$(arg second_tb3_x_pos)"/>
+    <param name="init_pose_y" value="$(arg second_tb3_y_pos)"/>
+    <param name="init_pose_z" value="$(arg second_tb3_z_pos)"/>
+    <param name="init_pose_yaw" value="$(arg second_tb3_yaw)"/>
+  </group>
+  <group ns="/$(arg third_tb3)/map_merge">
+    <param name="init_pose_x" value="$(arg third_tb3_x_pos)"/>
+    <param name="init_pose_y" value="$(arg third_tb3_y_pos)"/>
+    <param name="init_pose_z" value="$(arg third_tb3_z_pos)"/>
+    <param name="init_pose_yaw" value="$(arg third_tb3_yaw)"/>
+  </group>
+  <group ns="/$(arg fourth_tb3)/map_merge">
+    <param name="init_pose_x" value="$(arg fourth_tb3_x_pos)"/>
+    <param name="init_pose_y" value="$(arg fourth_tb3_y_pos)"/>
+    <param name="init_pose_z" value="$(arg fourth_tb3_z_pos)"/>
+    <param name="init_pose_yaw" value="$(arg fourth_tb3_yaw)"/>
+  </group>
+  <group ns="/$(arg fifth_tb3)/map_merge">
+    <param name="init_pose_x" value="$(arg fifth_tb3_x_pos)"/>
+    <param name="init_pose_y" value="$(arg fifth_tb3_y_pos)"/>
+    <param name="init_pose_z" value="$(arg fifth_tb3_z_pos)"/>
+    <param name="init_pose_yaw" value="$(arg fifth_tb3_yaw)"/>
+  </group>
+
+
+
+    <!-- Launch the map_merge node -->
+    <node pkg="multirobot_map_merge" type="map_merge" respawn="false" name="map_merge">
+      <param name="robot_map_topic" value="/map"/>
+      <param name="robot_namespace" value="robot"/>
+      <param name="merged_map_topic" value="/map"/>
+      <param name="world_frame" value="world"/>
+      <param name="known_init_poses" value="true"/>
+      <param name="merging_rate" value="0.8"/>
+      <param name="discovery_rate" value="0.05"/>
+      <param name="estimation_rate" value="0.6"/>
+      <param name="estimation_confidence" value="1.2"/>
+  </node>
+  
+
+
+</launch>
