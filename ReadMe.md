@@ -5,7 +5,9 @@
 DCTM-RRT (Distributed and Communication-aware Temporal Memory-based RRT) is a distributed, RRT-based frontier exploration strategy for multi-AGV (autonomous ground vehicle) fleets exploring unknown environments. Instead of requiring a centralized decision-maker or a fully merged map, each robot shares only its pose, goal, and detected frontier points with its neighbors. This keeps the exploration strategy robust and effective even over limited or intermittent communication, where approaches that depend on continuous map-sharing degrade or fail.
 
 A short video about DCTM-RRT Exploration
+
 [![DCTM-RRT Exploration](https://img.youtube.com/vi/25WxFzmi4Rw/0.jpg)](https://www.youtube.com/watch?v=25WxFzmi4Rw  "DCTM-RRT Exploration")
+
 
 ## Main modules developed in this repository
 
