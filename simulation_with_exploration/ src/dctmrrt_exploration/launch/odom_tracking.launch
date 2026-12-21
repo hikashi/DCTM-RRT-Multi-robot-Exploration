@@ -1,0 +1,16 @@
+<!-- Launch file for standalone odom tracking -->
+<launch>
+  <arg name="namespace_prefix" default="robot"/>
+  <arg name="robot_base_link" value="base_link"/>
+  <arg name="odom_topic" default="/odom"/>
+
+  <node pkg="dctmrrt_exploration" type="odom_tracking.py" name="odom_tracking" output="screen">
+    <param name="global_frame" value="map"/>
+    <param name="robot_frame" value="$(arg robot_base_link)"/>
+    <param name="name_prefix" value="$(arg namespace_prefix)"/>
+    <param name="odom_topic" value="$(arg odom_topic)"/>
+    <param name="display_interval" value="1.0"/>
+    <param name="frequency" value="0.2"/>
+</node>
+
+</launch>
